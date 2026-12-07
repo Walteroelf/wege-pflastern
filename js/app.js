@@ -74,13 +74,17 @@ const wegGruppe = el("g"), hausGruppe = el("g");
 svg.append(wegGruppe, hausGruppe);
 const wegEl = W.map(([a, b, punkte], i) => {
   const pts = punkte.map(p => p.join(",")).join(" ");
-  let kleinster = Infinity;
-  for (let k = 1; k < punkte.length; k++) kleinster = Math.min(kleinster, Math.hypot(punkte[k][0] - punkte[k - 1][0], punkte[k][1] - punkte[k - 1][1]));
-  const laenge = Math.min(42, Math.round(kleinster * 0.8)), breite = 46;
+  const abstand = k => {
+    const d = [];
+    if (k > 0) d.push(Math.hypot(punkte[k][0] - punkte[k - 1][0], punkte[k][1] - punkte[k - 1][1]));
+    if (k < punkte.length - 1) d.push(Math.hypot(punkte[k + 1][0] - punkte[k][0], punkte[k + 1][1] - punkte[k][1]));
+    return Math.min(...d);
+  };
   let platten = "";
   punkte.forEach((p, k) => {
     const v = punkte[Math.min(k + 1, punkte.length - 1)], u = punkte[Math.max(k - 1, 0)];
     const w = Math.atan2(v[1] - u[1], v[0] - u[0]) * 180 / Math.PI;
+    const laenge = Math.max(26, Math.min(70, Math.round(abstand(k) * 0.8))), breite = Math.max(32, Math.min(62, Math.round(laenge * 1.15)));
     platten += `<rect class="platte" x="${-laenge / 2}" y="${-breite / 2}" width="${laenge}" height="${breite}" rx="13" transform="translate(${p[0]} ${p[1]}) rotate(${w.toFixed(1)})"/>`;
   });
   const g = el("g", { class: "weg", role: "button", tabindex: "0", "aria-pressed": "false" },
