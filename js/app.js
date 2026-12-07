@@ -220,7 +220,7 @@ function laden(n) {
   svg.style.aspectRatio = `${KARTE.ansicht[2]} / ${KARTE.ansicht[3]}`;
   svg.setAttribute("aria-label", `Karte mit ${H.length} Häusern und ${W.length} Wegen. Tippe die Platten an, um sie zu legen.`);
   aufbauen(); platten = new Set(); verlauf = []; leeren(); zeigen(); reiter();
-  $("untertitel").textContent = `Level ${n + 1} von ${LEVELS.length}: ${KARTE.name}`;
+  $("untertitel").textContent = `Level ${n + 1}: ${KARTE.name}`;
   meldung("Tippe auf die Platten, um sie zu legen. Tippe noch einmal, um eine Platte wieder wegzunehmen.");
 }
 $("weiter").addEventListener("click", () => laden(stufe + 1));

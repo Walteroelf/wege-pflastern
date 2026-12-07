@@ -4,7 +4,7 @@ Digitale Fassung der Arbeitsvorlage „Welche Wege müssen befestigt werden?“:
 Die Kinder pflastern Platte für Platte per Tipp, bis jedes Haus erreichbar ist, und zwar mit so wenig Platten wie möglich
 (kürzester Verbindungsbaum, ohne dass das Wort fällt). Läuft nach dem ersten Öffnen offline, speichert nichts.
 
-- **Sechs Level**, oben als Zahlen 1 bis 6 (ein Haken zeigt, was geschafft ist): 1 Vier Häuser, 2 Fünf Häuser, 3 Sechs Häuser, 4 Acht Häuser, 5 **Das Dorf** (die Arbeitsvorlage, 10 Häuser), 6 Große Stadt (12 Häuser). Nach „Geschafft“ erscheint „Nächstes Level“. Fortschritt wird nicht gespeichert.
+- **Zehn Level**, oben als Zahlen 1 bis 10 (ein Haken zeigt, was geschafft ist): 1 Vier Häuser, 2 Fünf Häuser, 3 Sechs Häuser, 4 Acht Häuser, 5 **Das Dorf** (die Arbeitsvorlage, 10 Häuser), 6 Große Stadt (12 Häuser), 7 bis 10 immer größer und mit mehr Wegen (15, 16, 20 und 25 Häuser, je nur eine beste Lösung). Nach „Geschafft“ erscheint „Nächstes Level“. Fortschritt wird nicht gespeichert.
 - **Platten antippen:** Jede Platte wird einzeln gelegt und wieder weggenommen. Ein Weg zählt erst, wenn alle seine Platten liegen. Häuser, die so zusammenhängen, färben sich gleich.
 - **Prüfen:** sagt, ob noch Gruppen getrennt sind, ob es einen Rundweg gibt (orange) oder ob es mit weniger Platten geht.
   Bei der besten Lösung wird alles grün.
