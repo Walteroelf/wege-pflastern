@@ -1,0 +1,84 @@
+/* Wege pflastern: App-eigenes. Farben und Grundregeln aus design.css (nicht ändern). */
+@font-face { font-family: "Andika"; font-weight: 400; font-display: swap; src: url("../schriften/andika-400.woff2") format("woff2"); }
+@font-face { font-family: "Andika"; font-weight: 700; font-display: swap; src: url("../schriften/andika-700.woff2") format("woff2"); }
+[hidden] { display: none !important; }
+body { background: var(--hg); padding: 0 var(--a-2) var(--a-2); }
+h1 { margin: 0; font-size: var(--gr-3); line-height: 1.2; font-weight: 400; }
+.untertitel { margin: 0; color: var(--leise); }
+.kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--a-1) var(--a-3); padding: calc(env(safe-area-inset-top, 0px) + var(--a-2)) 0 var(--a-2); }
+
+.zweispaltig { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--a-3); align-items: start; }
+.links, .rechts { min-width: 0; }
+.rechts { display: flex; flex-direction: column; gap: var(--a-2); }
+
+.karte { background: var(--karte); border: 2px solid var(--linie); border-radius: var(--rundung-gross); padding: var(--a-2); margin: 0; min-width: 0; }
+.reihe { display: flex; flex-wrap: wrap; gap: var(--a-1); }
+.reihe > .knopf { flex: 1 1 140px; }
+.fuss { margin-top: var(--a-3); color: var(--leise); font-size: 16px; }
+
+/* ---------- Aufgabenkasten wie auf dem Blatt ---------- */
+.aufgabe { background: var(--karte); border: 2px solid var(--rand); border-radius: var(--rundung); padding: var(--a-2) var(--a-3) var(--a-2) var(--a-2); }
+.aufgabe ol { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: var(--a-1); font-size: var(--gr-1); line-height: 1.35; }
+.aufgabe .frage { margin: var(--a-2) 0 0; font-size: var(--gr-2); color: var(--akzent-text); }
+
+/* ---------- Zähler und Rückmeldung ---------- */
+.zaehlkarte { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--a-1) var(--a-2); }
+.zaehl { display: flex; align-items: baseline; gap: var(--a-2); }
+.zahl { font-size: 56px; line-height: 1; min-width: 1.6ch; text-align: right; font-variant-numeric: tabular-nums; }
+.zahlname { font-size: var(--gr-2); }
+.gruppen { margin: 0; font-size: var(--gr-1); color: var(--leise); flex: 1 1 200px; }
+.rueckmeldung { margin: 0; min-height: 4.2em; font-size: var(--gr-1); line-height: 1.4; padding: var(--a-2); background: var(--flaeche-2); border-radius: var(--rundung); }
+.rueckmeldung.richtig { background: var(--hellgruen); color: var(--dunkelblau); }
+.rueckmeldung.nochmal { background: var(--orange); color: var(--dunkelblau); }
+.rueckmeldung.tipp { background: var(--gelb); color: var(--dunkelblau); }
+.lehrkraft summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; }
+.lehrkraft p { margin: 0 0 var(--a-1); }
+
+/* ---------- Karte ---------- */
+.blatt { background: var(--weiss); border-color: var(--silber); padding: var(--a-1); }
+#karte { display: block; width: 100%; height: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#karte text { font-family: var(--schrift); fill: var(--dunkelblau); text-anchor: middle; dominant-baseline: central; font-size: 23px; pointer-events: none; }
+
+.haus { pointer-events: none; }
+.haus .dach { fill: var(--silber); stroke: var(--dunkelblau); stroke-width: 3.5; stroke-linejoin: round; }
+.haus .schlot { fill: var(--weiss); stroke: var(--dunkelblau); stroke-width: 3.5; }
+.haus .wand { fill: var(--weiss); stroke: var(--dunkelblau); stroke-width: 3.5; transition: fill .2s; }
+.haus .fenster { fill: var(--weiss); stroke: var(--dunkelblau); stroke-width: 2.5; }
+.haus .tuer { fill: var(--dunkelblau); }
+.haus .nummer { fill: var(--weiss); stroke: var(--dunkelblau); stroke-width: 3; }
+.haus.g1 .wand { fill: var(--hellblau); }
+.haus.g2 .wand { fill: var(--gelb); }
+.haus.g3 .wand { fill: var(--hellgruen); }
+.haus.g4 .wand { fill: var(--orange); }
+.haus.g5 .wand { fill: var(--silber); }
+
+.weg { cursor: pointer; outline: none; }
+.weg .treffer { fill: none; stroke: transparent; stroke-width: 64; stroke-linecap: round; stroke-linejoin: round; }
+.weg .matsch { fill: none; stroke: var(--silber); stroke-opacity: .5; stroke-width: 58; stroke-linecap: round; stroke-linejoin: round; }
+.weg .fokus { display: none; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.weg:focus-visible .fokus { display: inline; }
+.weg .fokus.aussen { stroke: var(--dunkelblau); stroke-width: 74; }
+.weg .fokus.innen { stroke: var(--gelb); stroke-width: 64; }
+.weg .platte { fill: var(--weiss); stroke: var(--dunkelblau); stroke-width: 3.5; stroke-dasharray: 8 6; transition: fill .15s; }
+.weg:hover .platte { stroke-width: 5; }
+.weg.fest .matsch { display: none; }
+.weg.fest .platte { fill: var(--hellblau); stroke-dasharray: none; }
+.weg.rund .platte { fill: var(--orange); stroke-dasharray: none; }
+.weg.tipp .platte { fill: var(--gelb); }
+.fertig .weg.fest .platte { fill: var(--hellgruen); }
+.fertig .haus .wand { fill: var(--hellgruen); }
+
+/* ---------- Querformat: alles auf einen Bildschirm, Karte links, Bedienung rechts ---------- */
+@media screen and (min-width: 860px) and (orientation: landscape) {
+  html { height: 100%; }
+  body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .kopf { padding-top: calc(env(safe-area-inset-top, 0px) + var(--a-1)); padding-bottom: var(--a-1); }
+  .zweispaltig { flex: 1; min-height: 0; grid-template-columns: auto minmax(0, 1fr); align-items: stretch; gap: var(--a-3); }
+  .links { min-height: 0; display: flex; }
+  .blatt { height: 100%; display: flex; }
+  #karte { height: 100%; width: auto; aspect-ratio: 920 / 1110; max-width: 55vw; }
+  .rechts { min-height: 0; overflow-y: auto; gap: var(--a-1); padding: 4px; }
+  .aufgabe ol { font-size: 17px; }
+  .rueckmeldung { min-height: 3.6em; }
+  .fuss { margin: var(--a-1) 0 0; }
+}

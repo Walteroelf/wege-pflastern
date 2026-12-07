@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Wege pflastern</title>
+<meta name="apple-mobile-web-app-title" content="Wege pflastern">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="kopf">
+  <h1>Wege pflastern</h1>
+  <p class="untertitel">Welche Wege müssen befestigt werden?</p>
+</header>
+
+<main class="zweispaltig">
+  <div class="links">
+    <div class="karte blatt">
+      <svg id="karte" role="group" aria-label="Karte mit zehn Häusern und zwanzig Wegen. Tippe einen Weg an, um ihn zu pflastern."></svg>
+    </div>
+  </div>
+
+  <div class="rechts">
+    <div class="aufgabe">
+      <ol>
+        <li>Es müssen genügend Wege befestigt werden, damit jedes Haus erreicht werden kann, ohne dass die Bewohnerinnen und Bewohner schmutzige Schuhe bekommen.</li>
+        <li>Es müssen so wenig Wegplatten wie möglich benutzt werden.</li>
+      </ol>
+      <p class="frage">Welche Wege müssen also befestigt werden?</p>
+    </div>
+
+    <div class="karte zaehlkarte">
+      <div class="zaehl">
+        <span class="zahl" id="platten">0</span>
+        <span class="zahlname">Wegplatten benutzt</span>
+      </div>
+      <p id="gruppen" class="gruppen" role="status" aria-live="polite"></p>
+    </div>
+
+    <p id="rueckmeldung" class="rueckmeldung" role="status" aria-live="polite">Tippe auf einen Weg, um ihn zu pflastern. Tippe noch einmal, um ihn wieder wegzunehmen.</p>
+
+    <div class="reihe">
+      <button id="pruefen" class="knopf">
+        <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4 10-10"/></svg>
+        Prüfen</button>
+      <button id="tipp" class="knopf gelb">
+        <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+        Tipp</button>
+    </div>
+    <div class="reihe">
+      <button id="zurueck" class="knopf leise">
+        <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+        Rückgängig</button>
+      <button id="neu" class="knopf leise">Neu anfangen</button>
+    </div>
+
+    <details class="karte lehrkraft">
+      <summary>Für die Lehrkraft</summary>
+      <p>Die Aufgabe heißt in der Mathematik <em>kürzester Verbindungsbaum</em>. Ein Verfahren: immer den kürzesten Weg nehmen, der keinen Rundweg macht.</p>
+      <p>Es kann mehrere gleich gute Lösungen geben. „Prüfen“ nimmt jede an, die nicht mehr Platten braucht als nötig.</p>
+      <button id="loesung" class="knopf leise">Eine Lösung zeigen</button>
+    </details>
+  </div>
+</main>
+
+<footer class="fuss">© 2026 Walteroelf · Work in Progress · <a href="LICENSE.md">CC BY-NC-SA 4.0</a><span id="offline"></span></footer>
+
+<script src="js/karte.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
