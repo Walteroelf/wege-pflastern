@@ -117,10 +117,10 @@ function aufbauen() {
 // ---------- Zustand ----------
 let platten = new Set();                       // einzeln angetippte Platten
 let verlauf = [];
-let rund = new Set(), tippWeg = -1, fertig = false, halb = new Set();
+let rund = new Set(), fertig = false, halb = new Set();
 
 function meldung(text, art = "") { const m = $("rueckmeldung"); m.textContent = text; m.className = "rueckmeldung " + art; }
-function leeren() { rund = new Set(); halb = new Set(); tippWeg = -1; fertig = false; }
+function leeren() { rund = new Set(); halb = new Set(); fertig = false; }
 
 function umschalten(n) {
   verlauf.push(new Set(platten));
@@ -146,7 +146,7 @@ function zeigen() {
     wegEl[i].setAttribute("class", "weg" + (fest.has(i) ? " fest" : ""));
     wegPlatten(i).forEach((nr, k) => {
       const e = plattenEl[nr], ist = platten.has(nr);
-      e.setAttribute("class", "platte" + (ist ? " fest" : "") + (ist && (rund.has(i) || halb.has(i)) ? " rund" : "") + (!ist && tippWeg === i ? " tipp" : ""));
+      e.setAttribute("class", "platte" + (ist ? " fest" : "") + (ist && (rund.has(i) || halb.has(i)) ? " rund" : ""));
       e.setAttribute("aria-pressed", String(ist));
     });
   });
@@ -177,20 +177,6 @@ $("pruefen").addEventListener("click", () => {
   } else {
     fertig = true; geschafft.add(stufe); reiter();
     meldung(`Geschafft! Alle Häuser sind erreichbar und du brauchst nur ${s} Platten. Weniger geht nicht.`, "richtig");
-  }
-  zeigen();
-});
-
-$("tipp").addEventListener("click", () => {
-  leeren();
-  const fest = ganzeWege(platten), g = gruppen(fest);
-  const frei = W.map((_, i) => i).filter(i => !fest.has(i) && g[hausNr.get(W[i][0])] !== g[hausNr.get(W[i][1])])
-    .sort((a, b) => gewicht(a) - gewicht(b));
-  if (!frei.length) {
-    meldung("Alle Häuser sind schon verbunden. Prüfe, ob du Platten weglassen kannst.", "tipp");
-  } else {
-    tippWeg = frei[0];
-    meldung(`Tipp: Auf diesem gelben Weg fehlen noch Platten. Er hat nur ${gewicht(tippWeg)} Platten und verbindet zwei Häuser, die noch nicht zusammen gehören. Fang immer mit den kurzen Wegen an.`, "tipp");
   }
   zeigen();
 });

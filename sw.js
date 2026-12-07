@@ -1,6 +1,6 @@
 "use strict";
 // Bei jeder Änderung an der App die Version erhöhen, sonst bleibt die alte im Speicher.
-const CACHE = "wege-pflastern-v6";
+const CACHE = "wege-pflastern-v7";
 const FILES = ["./", "index.html", "design.css", "css/style.css", "js/karte.js", "js/app.js", "manifest.webmanifest",
   "schriften/andika-400.woff2", "schriften/andika-700.woff2", "icon-180.png", "icon-192.png", "icon-512.png"];
 

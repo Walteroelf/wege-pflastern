@@ -35,7 +35,6 @@ h1 { margin: 0; font-size: var(--gr-3); line-height: 1.2; font-weight: 400; }
 .rueckmeldung { margin: 0; min-height: 4.2em; font-size: var(--gr-1); line-height: 1.4; padding: var(--a-2); background: var(--flaeche-2); border-radius: var(--rundung); }
 .rueckmeldung.richtig { background: var(--hellgruen); color: var(--dunkelblau); }
 .rueckmeldung.nochmal { background: var(--orange); color: var(--dunkelblau); }
-.rueckmeldung.tipp { background: var(--gelb); color: var(--dunkelblau); }
 .lehrkraft summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; }
 .lehrkraft p { margin: 0 0 var(--a-1); }
 
@@ -65,7 +64,6 @@ h1 { margin: 0; font-size: var(--gr-3); line-height: 1.2; font-weight: 400; }
 .weg.fest .matsch { display: none; }
 .platte.fest { fill: var(--hellblau); stroke-dasharray: none; }
 .platte.rund { fill: var(--orange); }
-.platte.tipp { fill: var(--gelb); }
 .fertig .platte.fest { fill: var(--hellgruen); }
 .fertig .haus .wand { fill: var(--hellgruen); }
 

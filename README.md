@@ -8,7 +8,6 @@ Die Kinder pflastern Platte für Platte per Tipp, bis jedes Haus erreichbar ist,
 - **Platten antippen:** Jede Platte wird einzeln gelegt und wieder weggenommen. Ein Weg zählt erst, wenn alle seine Platten liegen. Häuser, die so zusammenhängen, färben sich gleich.
 - **Prüfen:** sagt, ob noch Gruppen getrennt sind, ob es einen Rundweg gibt (orange) oder ob es mit weniger Platten geht.
   Bei der besten Lösung wird alles grün.
-- **Tipp:** zeigt gelb den nächsten kurzen Weg, der zwei getrennte Gruppen verbindet.
 - **Für die Lehrkraft:** „Eine Lösung zeigen“.
 
 **Karte ändern:** Haus- und Wegdaten aller Level stehen in `js/karte.js`. Die Zahl der Platten eines Wegs ist die Zahl seiner Mittelpunkte.
