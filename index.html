@@ -16,8 +16,8 @@
 </head>
 <body>
 <header class="kopf">
-  <h1>Wege pflastern</h1>
-  <p class="untertitel">Welche Wege müssen befestigt werden?</p>
+  <div class="titel"><h1>Wege pflastern</h1><p class="untertitel" id="untertitel"></p></div>
+  <nav class="reiter" id="stufen" aria-label="Level"></nav>
 </header>
 
 <main class="zweispaltig">
@@ -53,6 +53,10 @@
       <button id="tipp" class="knopf gelb">
         <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
         Tipp</button>
+    </div>
+    <div class="reihe" id="naechstes">
+      <button id="weiter" class="knopf gruen" hidden>Nächstes Level
+        <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <div class="reihe">
       <button id="zurueck" class="knopf leise">

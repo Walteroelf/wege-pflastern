@@ -1,16 +1,17 @@
 # Wege pflastern (Prototyp)
 
-Digitale Fassung der Arbeitsvorlage „Welche Wege müssen befestigt werden?“: Zehn Häuser, zwanzig Wege aus Wegplatten.
+Digitale Fassung der Arbeitsvorlage „Welche Wege müssen befestigt werden?“: Häuser und Wege aus Wegplatten.
 Die Kinder pflastern Platte für Platte per Tipp, bis jedes Haus erreichbar ist, und zwar mit so wenig Platten wie möglich
 (kürzester Verbindungsbaum, ohne dass das Wort fällt). Läuft nach dem ersten Öffnen offline, speichert nichts.
 
+- **Sechs Level**, oben als Zahlen 1 bis 6 (ein Haken zeigt, was geschafft ist): 1 Vier Häuser, 2 Fünf Häuser, 3 Sechs Häuser, 4 Acht Häuser, 5 **Das Dorf** (die Arbeitsvorlage, 10 Häuser), 6 Große Stadt (12 Häuser). Nach „Geschafft“ erscheint „Nächstes Level“. Fortschritt wird nicht gespeichert.
 - **Platten antippen:** Jede Platte wird einzeln gelegt und wieder weggenommen. Ein Weg zählt erst, wenn alle seine Platten liegen. Häuser, die so zusammenhängen, färben sich gleich.
 - **Prüfen:** sagt, ob noch Gruppen getrennt sind, ob es einen Rundweg gibt (orange) oder ob es mit weniger Platten geht.
   Bei der besten Lösung wird alles grün.
 - **Tipp:** zeigt gelb den nächsten kurzen Weg, der zwei getrennte Gruppen verbindet.
 - **Für die Lehrkraft:** „Eine Lösung zeigen“.
 
-**Karte ändern:** Haus- und Wegdaten stehen in `js/karte.js`. Die Zahl der Platten eines Wegs ist die Zahl seiner Mittelpunkte.
+**Karte ändern:** Haus- und Wegdaten aller Level stehen in `js/karte.js`. Die Zahl der Platten eines Wegs ist die Zahl seiner Mittelpunkte.
 
 **Layout:** Im Querformat (ab 860 px Breite) passt alles ohne Scrollen auf den Bildschirm: Karte links, Bedienung rechts.
 

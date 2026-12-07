@@ -5,6 +5,11 @@
 body { background: var(--hg); padding: 0 var(--a-2) var(--a-2); }
 h1 { margin: 0; font-size: var(--gr-3); line-height: 1.2; font-weight: 400; }
 .untertitel { margin: 0; color: var(--leise); }
+.titel { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--a-1) var(--a-3); }
+.reiter { display: flex; flex-wrap: wrap; gap: var(--a-1); margin-left: auto; }
+.reiter .knopf { min-width: 56px; padding: 0 var(--a-2); }
+.reiter .knopf[aria-selected="true"] { background: var(--app-akzent); border-color: var(--dunkelblau); }
+#naechstes:not(:has(:not([hidden]))) { display: none; }
 .kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--a-1) var(--a-3); padding: calc(env(safe-area-inset-top, 0px) + var(--a-2)) 0 var(--a-2); }
 
 .zweispaltig { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--a-3); align-items: start; }
@@ -69,12 +74,19 @@ h1 { margin: 0; font-size: var(--gr-3); line-height: 1.2; font-weight: 400; }
   html { height: 100%; }
   body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
   .kopf { padding-top: calc(env(safe-area-inset-top, 0px) + var(--a-1)); padding-bottom: var(--a-1); }
-  .zweispaltig { flex: 1; min-height: 0; grid-template-columns: auto minmax(0, 1fr); align-items: stretch; gap: var(--a-3); }
+  .zweispaltig { flex: 1; min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(380px, 470px); align-items: stretch; gap: var(--a-3); }
   .links { min-height: 0; display: flex; }
-  .blatt { height: 100%; display: flex; }
-  #karte { height: 100%; width: auto; aspect-ratio: 920 / 1110; max-width: 55vw; }
+  .blatt { height: 100%; flex: 1; min-width: 0; display: flex; justify-content: center; }
+  #karte { height: 100%; width: auto; max-width: 100%; }
   .rechts { min-height: 0; overflow-y: auto; gap: var(--a-1); padding: 4px; }
-  .aufgabe ol { font-size: 17px; }
-  .rueckmeldung { min-height: 3.6em; }
+  .aufgabe { padding: 12px var(--a-2); }
+  .aufgabe ol { font-size: 16px; gap: 4px; }
+  .aufgabe .frage { margin-top: var(--a-1); font-size: 20px; }
+  .zaehlkarte { padding: 10px var(--a-2); }
+  .zahl { font-size: 44px; }
+  .rueckmeldung { min-height: 3.4em; padding: 12px var(--a-2); font-size: 17px; }
+  .rechts .knopf { min-height: 52px; }
+  .lehrkraft { padding: 0 var(--a-2); }
+  .lehrkraft summary { min-height: 44px; }
   .fuss { margin: var(--a-1) 0 0; }
 }

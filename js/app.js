@@ -1,8 +1,7 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
-const H = KARTE.haeuser, W = KARTE.wege;
-const hausNr = new Map(H.map((h, i) => [h.id, i]));
+let KARTE, H, W, hausNr;                      // aktuelles Level (siehe laden)
 
 // ---------- Rechnen ----------
 const gewicht = i => W[i][2].length;
@@ -32,7 +31,7 @@ function kuerzester() {                        // Kruskal: immer den kürzesten 
   return fest;
 }
 const summe = fest => [...fest].reduce((s, i) => s + gewicht(i), 0);
-const MIN = summe(kuerzester());
+let MIN = 0;
 const wegPlatten = i => W[i][2].map((_, k) => anfang_(i) + k);
 function anfang_(i) { let s = 0; for (let j = 0; j < i; j++) s += gewicht(j); return s; }
 function ganzeWege(platten) {                  // Wege, auf denen jede Platte liegt
@@ -54,7 +53,6 @@ const el = (name, attr = {}, kinder = "") => {
   return e;
 };
 const svg = $("karte");
-svg.setAttribute("viewBox", KARTE.ansicht.join(" "));
 
 function hausZeichnen(h) {
   const dachH = Math.min(62, Math.round(h.h * 0.32));
@@ -82,13 +80,15 @@ function hausZeichnen(h) {
   return g;
 }
 
-const wegGruppe = el("g"), hausGruppe = el("g");
-svg.append(wegGruppe, hausGruppe);
-const anfang = [];            // Nummer der ersten Platte jedes Wegs
-let plattenZahl = 0;
-W.forEach(w => { anfang.push(plattenZahl); plattenZahl += w[2].length; });
-const plattenEl = [], wegEl = [];
-W.forEach(([a, b, punkte], i) => {
+let anfang = [], plattenEl = [], wegEl = [], hausEl = [], wegGruppe, hausGruppe;
+function aufbauen() {
+  wegGruppe = el("g"); hausGruppe = el("g");
+  svg.replaceChildren(wegGruppe, hausGruppe);
+  anfang = [];                                  // Nummer der ersten Platte jedes Wegs
+  let plattenZahl = 0;
+  W.forEach(w => { anfang.push(plattenZahl); plattenZahl += w[2].length; });
+  plattenEl = []; wegEl = [];
+  W.forEach(([a, b, punkte], i) => {
   const pts = punkte.map(p => p.join(",")).join(" ");
   const abstand = k => {
     const d = [];
@@ -110,8 +110,9 @@ W.forEach(([a, b, punkte], i) => {
     g.append(r); plattenEl[nr] = r;
   });
   wegGruppe.append(g); wegEl.push(g);
-});
-const hausEl = H.map(h => { const g = hausZeichnen(h); hausGruppe.append(g); return g; });
+  });
+  hausEl = H.map(h => { const g = hausZeichnen(h); hausGruppe.append(g); return g; });
+}
 
 // ---------- Zustand ----------
 let platten = new Set();                       // einzeln angetippte Platten
@@ -150,6 +151,7 @@ function zeigen() {
     });
   });
   svg.classList.toggle("fertig", fertig);
+  $("weiter").hidden = !fertig || stufe >= LEVELS.length - 1;
   $("platten").textContent = platten.size;
   $("gruppen").textContent = alle === 1 ? `Alle ${H.length} Häuser sind verbunden.` : `Die Häuser sind noch in ${alle} getrennten Gruppen.`;
   $("zurueck").disabled = verlauf.length === 0;
@@ -173,7 +175,7 @@ $("pruefen").addEventListener("click", () => {
   } else if (s > MIN) {
     meldung("Alle Häuser sind erreichbar und es gibt keinen Rundweg mehr. Aber es geht noch mit weniger Platten. Suche kürzere Wege.", "nochmal");
   } else {
-    fertig = true;
+    fertig = true; geschafft.add(stufe); reiter();
     meldung(`Geschafft! Alle Häuser sind erreichbar und du brauchst nur ${s} Platten. Weniger geht nicht.`, "richtig");
   }
   zeigen();
@@ -206,7 +208,37 @@ $("loesung").addEventListener("click", () => {
   meldung(`So geht es mit ${MIN} Platten. Es kann auch andere Lösungen mit gleich vielen Platten geben.`, "richtig");
 });
 
-zeigen();
+// ---------- Level ----------
+let stufe = 0;
+const geschafft = new Set();
+const haken = '<svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4 10-10"/></svg>';
+function reiter() {
+  const nav = $("stufen");
+  nav.replaceChildren();
+  LEVELS.forEach((l, n) => {
+    const b = document.createElement("button");
+    b.className = "knopf leise";
+    b.setAttribute("aria-selected", String(n === stufe));
+    b.setAttribute("aria-label", `Level ${n + 1}: ${l.name}${geschafft.has(n) ? ", geschafft" : ""}`);
+    b.title = l.name;
+    b.innerHTML = (n + 1) + (geschafft.has(n) ? haken : "");
+    b.addEventListener("click", () => laden(n));
+    nav.append(b);
+  });
+}
+function laden(n) {
+  stufe = n; KARTE = LEVELS[n]; H = KARTE.haeuser; W = KARTE.wege;
+  hausNr = new Map(H.map((h, i) => [h.id, i]));
+  MIN = summe(kuerzester());
+  svg.setAttribute("viewBox", KARTE.ansicht.join(" "));
+  svg.style.aspectRatio = `${KARTE.ansicht[2]} / ${KARTE.ansicht[3]}`;
+  svg.setAttribute("aria-label", `Karte mit ${H.length} Häusern und ${W.length} Wegen. Tippe die Platten an, um sie zu legen.`);
+  aufbauen(); platten = new Set(); verlauf = []; leeren(); zeigen(); reiter();
+  $("untertitel").textContent = `Level ${n + 1} von ${LEVELS.length}: ${KARTE.name}`;
+  meldung("Tippe auf die Platten, um sie zu legen. Tippe noch einmal, um eine Platte wieder wegzunehmen.");
+}
+$("weiter").addEventListener("click", () => laden(stufe + 1));
+laden(0);
 
 // ---------- Offline ----------
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
