@@ -33,6 +33,18 @@ function kuerzester() {                        // Kruskal: immer den kürzesten 
 }
 const summe = fest => [...fest].reduce((s, i) => s + gewicht(i), 0);
 const MIN = summe(kuerzester());
+const wegPlatten = i => W[i][2].map((_, k) => anfang_(i) + k);
+function anfang_(i) { let s = 0; for (let j = 0; j < i; j++) s += gewicht(j); return s; }
+function ganzeWege(platten) {                  // Wege, auf denen jede Platte liegt
+  const s = new Set();
+  W.forEach((_, i) => { if (wegPlatten(i).every(n => platten.has(n))) s.add(i); });
+  return s;
+}
+function halbeWege(platten) {                  // Wege mit einigen, aber nicht allen Platten
+  const s = new Set();
+  W.forEach((_, i) => { const n = wegPlatten(i).filter(x => platten.has(x)).length; if (n > 0 && n < gewicht(i)) s.add(i); });
+  return s;
+}
 
 // ---------- Zeichnen ----------
 const el = (name, attr = {}, kinder = "") => {
@@ -72,7 +84,11 @@ function hausZeichnen(h) {
 
 const wegGruppe = el("g"), hausGruppe = el("g");
 svg.append(wegGruppe, hausGruppe);
-const wegEl = W.map(([a, b, punkte], i) => {
+const anfang = [];            // Nummer der ersten Platte jedes Wegs
+let plattenZahl = 0;
+W.forEach(w => { anfang.push(plattenZahl); plattenZahl += w[2].length; });
+const plattenEl = [], wegEl = [];
+W.forEach(([a, b, punkte], i) => {
   const pts = punkte.map(p => p.join(",")).join(" ");
   const abstand = k => {
     const d = [];
@@ -80,39 +96,43 @@ const wegEl = W.map(([a, b, punkte], i) => {
     if (k < punkte.length - 1) d.push(Math.hypot(punkte[k + 1][0] - punkte[k][0], punkte[k + 1][1] - punkte[k][1]));
     return Math.min(...d);
   };
-  let platten = "";
+  const g = el("g", { class: "weg" }, `<polyline class="matsch" points="${pts}"/>`);
   punkte.forEach((p, k) => {
     const v = punkte[Math.min(k + 1, punkte.length - 1)], u = punkte[Math.max(k - 1, 0)];
     const w = Math.atan2(v[1] - u[1], v[0] - u[0]) * 180 / Math.PI;
     const laenge = Math.max(26, Math.min(70, Math.round(abstand(k) * 0.8))), breite = Math.max(32, Math.min(62, Math.round(laenge * 1.15)));
-    platten += `<rect class="platte" x="${-laenge / 2}" y="${-breite / 2}" width="${laenge}" height="${breite}" rx="13" transform="translate(${p[0]} ${p[1]}) rotate(${w.toFixed(1)})"/>`;
+    const nr = anfang[i] + k;
+    const r = el("rect", { class: "platte", x: -laenge / 2, y: -breite / 2, width: laenge, height: breite, rx: 13,
+      transform: `translate(${p[0]} ${p[1]}) rotate(${w.toFixed(1)})`, role: "button", tabindex: "0", "aria-pressed": "false",
+      "aria-label": `Platte ${k + 1} von ${punkte.length} auf dem Weg von Haus ${a} nach Haus ${b}` });
+    r.addEventListener("click", () => umschalten(nr));
+    r.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); umschalten(nr); } });
+    g.append(r); plattenEl[nr] = r;
   });
-  const g = el("g", { class: "weg", role: "button", tabindex: "0", "aria-pressed": "false" },
-    `<polyline class="treffer" points="${pts}"/><polyline class="matsch" points="${pts}"/>` +
-    `<polyline class="fokus aussen" points="${pts}"/><polyline class="fokus innen" points="${pts}"/>${platten}`);
-  g.addEventListener("click", () => umschalten(i));
-  g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); umschalten(i); } });
-  wegGruppe.append(g);
-  return g;
+  wegGruppe.append(g); wegEl.push(g);
 });
 const hausEl = H.map(h => { const g = hausZeichnen(h); hausGruppe.append(g); return g; });
 
 // ---------- Zustand ----------
-let fest = new Set();
+let platten = new Set();                       // einzeln angetippte Platten
 let verlauf = [];
-let rund = new Set(), tippWeg = -1, fertig = false;
+let rund = new Set(), tippWeg = -1, fertig = false, halb = new Set();
 
 function meldung(text, art = "") { const m = $("rueckmeldung"); m.textContent = text; m.className = "rueckmeldung " + art; }
-function leeren() { rund = new Set(); tippWeg = -1; fertig = false; }
+function leeren() { rund = new Set(); halb = new Set(); tippWeg = -1; fertig = false; }
 
-function umschalten(i) {
-  verlauf.push(new Set(fest));
-  if (fest.has(i)) fest.delete(i); else fest.add(i);
+function umschalten(n) {
+  verlauf.push(new Set(platten));
+  const neu = !platten.has(n);
+  if (neu) platten.add(n); else platten.delete(n);
   leeren(); zeigen();
-  meldung(fest.has(i) ? "Weg gepflastert." : "Weg wieder weggenommen.");
+  const i = anfang.findLastIndex(s => s <= n);
+  const da = wegPlatten(i).filter(x => platten.has(x)).length;
+  meldung(da === gewicht(i) ? "Der Weg ist fertig gepflastert." : neu ? `Platte gelegt. Auf diesem Weg liegen ${da} von ${gewicht(i)} Platten.` : "Platte weggenommen.");
 }
 
 function zeigen() {
+  const fest = ganzeWege(platten);
   const g = gruppen(fest), alle = new Set(g).size;
   const groesse = new Map(); g.forEach(x => groesse.set(x, (groesse.get(x) || 0) + 1));
   const farbe = new Map(); let n = 0;
@@ -122,28 +142,34 @@ function zeigen() {
     e.setAttribute("class", "haus" + (f ? " g" + f : ""));
   });
   W.forEach((w, i) => {
-    const e = wegEl[i], ist = fest.has(i);
-    e.setAttribute("class", "weg" + (ist ? " fest" : "") + (rund.has(i) ? " rund" : "") + (tippWeg === i ? " tipp" : ""));
-    e.setAttribute("aria-pressed", String(ist));
-    e.setAttribute("aria-label", `Weg von Haus ${w[0]} nach Haus ${w[1]}, ${gewicht(i)} Platten, ${ist ? "gepflastert" : "nicht gepflastert"}`);
+    wegEl[i].setAttribute("class", "weg" + (fest.has(i) ? " fest" : ""));
+    wegPlatten(i).forEach((nr, k) => {
+      const e = plattenEl[nr], ist = platten.has(nr);
+      e.setAttribute("class", "platte" + (ist ? " fest" : "") + (ist && (rund.has(i) || halb.has(i)) ? " rund" : "") + (!ist && tippWeg === i ? " tipp" : ""));
+      e.setAttribute("aria-pressed", String(ist));
+    });
   });
   svg.classList.toggle("fertig", fertig);
-  $("platten").textContent = summe(fest);
+  $("platten").textContent = platten.size;
   $("gruppen").textContent = alle === 1 ? `Alle ${H.length} Häuser sind verbunden.` : `Die Häuser sind noch in ${alle} getrennten Gruppen.`;
   $("zurueck").disabled = verlauf.length === 0;
-  $("neu").disabled = fest.size === 0;
+  $("neu").disabled = platten.size === 0;
 }
 
 $("pruefen").addEventListener("click", () => {
   leeren();
-  const alle = anzahlGruppen(fest), s = summe(fest);
-  if (fest.size === 0) {
-    meldung("Du hast noch keinen Weg gepflastert. Tippe auf einen Weg.");
+  const fest = ganzeWege(platten), alle = anzahlGruppen(fest), s = platten.size;
+  halb = halbeWege(platten);
+  const nurHalb = halb.size ? " Orange Platten liegen auf Wegen, die noch nicht bis zum Ende gepflastert sind." : "";
+  if (s === 0) {
+    meldung("Du hast noch keine Platte gelegt. Tippe auf die Platten.");
   } else if (alle > 1) {
-    meldung(`Noch nicht. Es gibt noch ${alle} getrennte Gruppen. Von einer Gruppe zur anderen kommt man nur mit schmutzigen Schuhen. Die Farben der Häuser zeigen, wer schon zusammen gehört.`, "nochmal");
+    meldung(`Noch nicht. Es gibt noch ${alle} getrennte Gruppen. Von einer Gruppe zur anderen kommt man nur mit schmutzigen Schuhen.${nurHalb} Die Farben der Häuser zeigen, wer schon zusammen gehört.`, "nochmal");
   } else if (rundwege(fest).length) {
     rund = new Set(rundwege(fest));
     meldung("Alle Häuser sind erreichbar. Aber du hast zu viele Platten! Die orangen Wege bilden einen Rundweg. Einen davon brauchst du nicht.", "nochmal");
+  } else if (halb.size) {
+    meldung("Alle Häuser sind erreichbar. Die orangen Platten brauchst du nicht: Sie liegen auf Wegen, die nicht bis zum Ende gepflastert sind.", "nochmal");
   } else if (s > MIN) {
     meldung("Alle Häuser sind erreichbar und es gibt keinen Rundweg mehr. Aber es geht noch mit weniger Platten. Suche kürzere Wege.", "nochmal");
   } else {
@@ -155,28 +181,28 @@ $("pruefen").addEventListener("click", () => {
 
 $("tipp").addEventListener("click", () => {
   leeren();
-  const g = gruppen(fest);
+  const fest = ganzeWege(platten), g = gruppen(fest);
   const frei = W.map((_, i) => i).filter(i => !fest.has(i) && g[hausNr.get(W[i][0])] !== g[hausNr.get(W[i][1])])
     .sort((a, b) => gewicht(a) - gewicht(b));
   if (!frei.length) {
-    meldung("Alle Häuser sind schon verbunden. Prüfe, ob du einen Weg weglassen kannst.", "tipp");
+    meldung("Alle Häuser sind schon verbunden. Prüfe, ob du Platten weglassen kannst.", "tipp");
   } else {
     tippWeg = frei[0];
-    meldung(`Tipp: Dieser gelbe Weg hat nur ${gewicht(tippWeg)} Platten und verbindet zwei Häuser, die noch nicht zusammen gehören. Fang immer mit den kurzen Wegen an.`, "tipp");
+    meldung(`Tipp: Auf diesem gelben Weg fehlen noch Platten. Er hat nur ${gewicht(tippWeg)} Platten und verbindet zwei Häuser, die noch nicht zusammen gehören. Fang immer mit den kurzen Wegen an.`, "tipp");
   }
   zeigen();
 });
 
 $("zurueck").addEventListener("click", () => {
   if (!verlauf.length) return;
-  fest = verlauf.pop(); leeren(); zeigen(); meldung("Rückgängig gemacht.");
+  platten = verlauf.pop(); leeren(); zeigen(); meldung("Rückgängig gemacht.");
 });
 $("neu").addEventListener("click", () => {
-  verlauf.push(new Set(fest)); fest = new Set(); leeren(); zeigen();
-  meldung("Neu anfangen. Tippe auf einen Weg, um ihn zu pflastern.");
+  verlauf.push(new Set(platten)); platten = new Set(); leeren(); zeigen();
+  meldung("Neu anfangen. Tippe auf die Platten, um sie zu legen.");
 });
 $("loesung").addEventListener("click", () => {
-  verlauf.push(new Set(fest)); fest = kuerzester(); leeren(); fertig = true; zeigen();
+  verlauf.push(new Set(platten)); platten = new Set([...kuerzester()].flatMap(wegPlatten)); leeren(); fertig = true; zeigen();
   meldung(`So geht es mit ${MIN} Platten. Es kann auch andere Lösungen mit gleich vielen Platten geben.`, "richtig");
 });
 

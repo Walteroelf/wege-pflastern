@@ -1,10 +1,10 @@
 # Wege pflastern (Prototyp)
 
 Digitale Fassung der Arbeitsvorlage „Welche Wege müssen befestigt werden?“: Zehn Häuser, zwanzig Wege aus Wegplatten.
-Die Kinder pflastern Wege per Tipp, bis jedes Haus erreichbar ist, und zwar mit so wenig Platten wie möglich
+Die Kinder pflastern Platte für Platte per Tipp, bis jedes Haus erreichbar ist, und zwar mit so wenig Platten wie möglich
 (kürzester Verbindungsbaum, ohne dass das Wort fällt). Läuft nach dem ersten Öffnen offline, speichert nichts.
 
-- **Wege antippen:** pflastern / wieder wegnehmen. Häuser, die schon zusammenhängen, färben sich gleich.
+- **Platten antippen:** Jede Platte wird einzeln gelegt und wieder weggenommen. Ein Weg zählt erst, wenn alle seine Platten liegen. Häuser, die so zusammenhängen, färben sich gleich.
 - **Prüfen:** sagt, ob noch Gruppen getrennt sind, ob es einen Rundweg gibt (orange) oder ob es mit weniger Platten geht.
   Bei der besten Lösung wird alles grün.
 - **Tipp:** zeigt gelb den nächsten kurzen Weg, der zwei getrennte Gruppen verbindet.

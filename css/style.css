@@ -52,20 +52,16 @@ h1 { margin: 0; font-size: var(--gr-3); line-height: 1.2; font-weight: 400; }
 .haus.g4 .wand { fill: var(--orange); }
 .haus.g5 .wand { fill: var(--silber); }
 
-.weg { cursor: pointer; outline: none; }
-.weg .treffer { fill: none; stroke: transparent; stroke-width: 64; stroke-linecap: round; stroke-linejoin: round; }
+.weg .matsch { pointer-events: none; }
 .weg .matsch { fill: none; stroke: var(--silber); stroke-opacity: .5; stroke-width: 58; stroke-linecap: round; stroke-linejoin: round; }
-.weg .fokus { display: none; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.weg:focus-visible .fokus { display: inline; }
-.weg .fokus.aussen { stroke: var(--dunkelblau); stroke-width: 74; }
-.weg .fokus.innen { stroke: var(--gelb); stroke-width: 64; }
-.weg .platte { fill: var(--weiss); stroke: var(--dunkelblau); stroke-width: 3.5; stroke-dasharray: 8 6; transition: fill .15s; }
-.weg:hover .platte { stroke-width: 5; }
+.platte { cursor: pointer; fill: var(--weiss); stroke: var(--dunkelblau); stroke-width: 3.5; stroke-dasharray: 8 6; transition: fill .15s; }
+.platte:hover { stroke-width: 5.5; }
+.platte:focus-visible { outline: 4px solid var(--gelb); outline-offset: 3px; stroke: var(--dunkelblau); stroke-width: 6; }
 .weg.fest .matsch { display: none; }
-.weg.fest .platte { fill: var(--hellblau); stroke-dasharray: none; }
-.weg.rund .platte { fill: var(--orange); stroke-dasharray: none; }
-.weg.tipp .platte { fill: var(--gelb); }
-.fertig .weg.fest .platte { fill: var(--hellgruen); }
+.platte.fest { fill: var(--hellblau); stroke-dasharray: none; }
+.platte.rund { fill: var(--orange); }
+.platte.tipp { fill: var(--gelb); }
+.fertig .platte.fest { fill: var(--hellgruen); }
 .fertig .haus .wand { fill: var(--hellgruen); }
 
 /* ---------- Querformat: alles auf einen Bildschirm, Karte links, Bedienung rechts ---------- */
